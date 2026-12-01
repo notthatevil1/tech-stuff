@@ -25,7 +25,7 @@ assert(home.includes('In-home computer repair.'),'homepage has clear local-servi
 assert(home.includes('Examples of work I\'ve handled.'),'homepage includes anonymized job examples');
 assert(home.includes('href="sms:+15036622669"'),'homepage supports direct text contact');
 assert(home.includes('Customer names and identifying details are intentionally omitted.'),'customer privacy note exists');
-assert(sitemap.includes('<loc>https://tech-stuff.tech/</loc><lastmod>2026-11-16</lastmod>'),'homepage sitemap modification date updated');
+for(const route of ['/','/computer-repair/','/wifi-network-help/'])assert(sitemap.includes(`<loc>https://tech-stuff.tech${route}</loc><lastmod>2026-11-27</lastmod>`),`${route}: sitemap modification date reflects November 27 contact update`);
 for(const area of ['Portland, Oregon','Southeast Portland, Oregon','Beaverton, Oregon'])assert(home.includes(`"name":"${area}"`),`homepage LocalBusiness schema includes ${area}`);
 const staticOnly=process.argv.includes('--static-only');
 const base=process.argv.slice(2).find(arg=>!arg.startsWith('--'))||'http://localhost:4321';const http=[];
