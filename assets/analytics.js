@@ -43,11 +43,16 @@
     if (!trackedEvent || typeof window.gtag !== 'function') return;
 
     const [eventName, contactMethod] = trackedEvent;
-    window.gtag('event', eventName, {
+    const parameters = {
       contact_method: contactMethod,
       element_location: locationForLink(link),
       page_path: window.location.pathname,
       transport_type: 'beacon'
-    });
+    };
+    window.gtag('event', eventName, parameters);
+
+    if (link.hasAttribute('data-holiday-setup')) {
+      window.gtag('event', 'click_holiday_setup', parameters);
+    }
   });
 })();
